@@ -31,3 +31,37 @@ navLinks.forEach((link) => {
     navMenu.classList.remove('active');                 // 모바일 메뉴 닫기
   });
 });
+
+// ===== 스크롤 60px 이상이면 메뉴 배경색 변경 =====
+
+const header = document.querySelector('.header');
+const NAV_SCROLL_POINT = 60; // 기준값 (README에 명시할 값)
+
+// window 전체에 scroll 이벤트 연결: 스크롤할 때마다 실행됨
+window.addEventListener('scroll', () => {
+  if (window.scrollY >= NAV_SCROLL_POINT) {
+    header.classList.add('scrolled');     // 60px 이상 → 클래스 붙이기
+  } else {
+    header.classList.remove('scrolled');  // 60px 미만 → 클래스 떼기
+  }
+});
+
+// ===== 스크롤 탑 버튼 =====
+
+const scrollTopBtn = document.querySelector('.scroll-top');
+const TOP_BTN_POINT = 300; // 기준값 (README에 명시할 값)
+
+// 스크롤할 때: 300px 이상이면 버튼 보이기
+window.addEventListener('scroll', () => {
+  if (window.scrollY >= TOP_BTN_POINT) {
+    scrollTopBtn.classList.add('show');
+  } else {
+    scrollTopBtn.classList.remove('show');
+  }
+});
+
+// 버튼 클릭할 때: 맨 위(top: 0)로 부드럽게 이동
+scrollTopBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+

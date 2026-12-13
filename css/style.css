@@ -151,3 +151,39 @@ section { scroll-margin-top: 80px; }
   top: 0;
   z-index: 100;   /* 다른 내용보다 위에 겹쳐 보이게 */
 }
+
+/* 스크롤 60px 이상: 메뉴 배경색 변경 */
+.nav {
+  transition: background 0.3s ease, box-shadow 0.3s ease;  /* 색이 부드럽게 바뀌도록 */
+}
+
+.header.scrolled .nav {
+  background: var(--color-primary-soft);  /* 연한 청록 (다크 모드에선 자동으로 어두운 청록) */
+  box-shadow: var(--shadow);
+}
+
+/* ===== 스크롤 탑 버튼 ===== */
+.scroll-top {
+  position: fixed;              /* 화면에 고정: 스크롤해도 같은 자리 */
+  right: var(--space-lg);       /* 오른쪽에서 2rem */
+  bottom: var(--space-lg);      /* 아래에서 2rem */
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;           /* 동그라미 */
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-size: 1.4rem;
+  box-shadow: var(--shadow);
+  z-index: 100;
+
+  opacity: 0;                   /* 처음엔 투명 */
+  visibility: hidden;           /* 클릭도 안 되게 숨김 */
+  transform: translateY(20px);  /* 살짝 아래에 있다가 */
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.scroll-top.show {              /* JS가 show를 붙이면 */
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);     /* 제자리로 떠오르며 나타남 */
+}
