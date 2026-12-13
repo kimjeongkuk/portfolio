@@ -112,3 +112,34 @@ footer { text-align: center; padding: 2rem; background: var(--color-surface); }
   color: var(--color-bg);             /* 마우스를 올리면 색이 채워짐 */
 }
 
+
+/* ===== 네비게이션 반응형 (모바일 퍼스트) ===== */
+
+/* [모바일 기본] 메뉴 숨김, 햄버거 보임 */
+.nav {
+  flex-wrap: wrap;            /* 메뉴가 열리면 다음 줄로 내려갈 수 있게 */
+}
+
+.nav__menu {
+  display: none;              /* 모바일: 처음엔 메뉴 숨김 */
+}
+
+.nav__menu.active {           /* 햄버거를 누르면 JS가 active를 붙일 예정 (M4) */
+  display: flex;
+  flex-direction: column;     /* 세로로 나열 */
+  width: 100%;                /* 한 줄을 통째로 차지 */
+  order: 4;                   /* 로고·햄버거·테마버튼 다음 줄에 표시 */
+  padding-top: var(--space-md);
+}
+
+/* [태블릿 이상: 768px~] 메뉴 보이고, 햄버거 숨김 */
+@media (min-width: 768px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__menu {
+    display: flex;            /* 가로 메뉴로 다시 보이기 */
+    flex-direction: row;
+  }
+}
