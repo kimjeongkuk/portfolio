@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">  <!-- 2번 줄: en → ko (여는 태그에만 속성을 넣는다) -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미션-1</title>  <!-- 6번 줄: head 안에 있어야 탭 제목이 된다 -->
+    <link rel="stylesheet" href="css/style.css">
+   <script src="js/main.js" defer></script> 
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="#hero" class="nav__logo">MyPortfolio</a>
+
+      <button class="nav__toggle" type="button" aria-label="메뉴 열기">☰</button>
+
+      <ul class="nav__menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" type="button" aria-label="다크 모드 전환">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: 인사말 + CTA 버튼 -->
+    <section id="hero" class="hero">
+      <h1>안녕하세요, <span>[NAME]</span>입니다.</h1>
+      <p>제조기업의 수익성을 코칭하고, 웹 개발을 배우고 있습니다.</p>
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="#contact" class="btn btn--outline">Contact</a>
+    </section>
+
+    <!-- About: 자기소개 + 프로필 이미지 -->
+    <section id="about" class="about">
+      <h2>About Me</h2>
+      <img src="images/profile.jpg" alt="[NAME]의 프로필 사진">
+      <p>자기소개 글을 여기에 씁니다.</p>
+    </section>
+
+    <!-- Skills: 기술 스택 목록 -->
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <ul class="skills__list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Git / GitHub</li>
+      </ul>
+    </section>
+
+    <!-- Projects: 나중에 JS가 카드를 채워 넣을 자리 -->
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <div class="projects__status"></div>
+      <div class="projects__grid"></div>
+    </section>
+
+    <!-- Contact: 문의 폼 (label for ↔ input id 짝 맞추기) -->
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <form class="contact__form" novalidate>
+        <div class="form-group">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name">
+          <p class="error-msg"></p>
+        </div>
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email">
+          <p class="error-msg"></p>
+        </div>
+        <div class="form-group">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <p class="error-msg"></p>
+        </div>
+        <button type="submit" class="btn">Send</button>
+        <p class="form-success"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 [NAME]</p>
+    <a href="https://github.com/YOUR_GITHUB_ID">GitHub</a>
+    <a href="#">LinkedIn</a>
+  </footer>
+
+  <button class="scroll-top" type="button" aria-label="맨 위로">↑</button>
+</body>
+</body>
+</html>  <!-- 닫는 태그는 이름만 -->
+
+
