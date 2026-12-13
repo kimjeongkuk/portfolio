@@ -65,3 +65,24 @@ scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// ===== 다크 모드 토글 =====
+
+const themeToggle = document.querySelector('.theme-toggle'); // 🌙 버튼
+const root = document.documentElement;                       // <html> 태그
+
+let theme = localStorage.getItem('theme') || 'light'; // 저장된 값이 있으면 그걸 쓰고, 없으면(null) 'light'
+
+// ② 렌더링 함수: 상태(theme)를 보고 화면을 맞춤
+const renderTheme = () => {
+  root.setAttribute('data-theme', theme);               // <html data-theme="dark"> 또는 "light"
+  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙'; // 버튼 아이콘도 상태에 맞게
+};
+
+// ③ 이벤트: 클릭하면 상태만 바꾸고 → 렌더링 함수 호출
+themeToggle.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark'; 
+  localStorage.setItem('theme', theme);
+  renderTheme();
+});
+
+renderTheme(); // 처음 페이지가 열릴 때 한 번 그리기
