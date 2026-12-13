@@ -45,8 +45,6 @@ nav {
   padding: 1rem 2rem;
   background: var(--color-bg);
   box-shadow: var(--shadow);
-  position: sticky;
-  top: 0;
 }
 nav ul { display: flex; gap: 1.5rem; list-style: none; }
 a { color: var(--color-primary); text-decoration: none; }
@@ -142,4 +140,14 @@ footer { text-align: center; padding: 2rem; background: var(--color-surface); }
     display: flex;            /* 가로 메뉴로 다시 보이기 */
     flex-direction: row;
   }
+}
+
+/* 상단 메뉴가 고정(sticky)이라 섹션 제목을 가리지 않게 여유를 둠 */
+section { scroll-margin-top: 80px; }
+
+/* 상단 메뉴 고정: header에 sticky (부모가 body라 페이지 끝까지 따라옴) */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;   /* 다른 내용보다 위에 겹쳐 보이게 */
 }
