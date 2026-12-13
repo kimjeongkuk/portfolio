@@ -187,3 +187,15 @@ section { scroll-margin-top: 80px; }
   visibility: visible;
   transform: translateY(0);     /* 제자리로 떠오르며 나타남 */
 }
+
+/* ===== 스크롤 애니메이션 ===== */
+.reveal {
+  opacity: 0;                    /* 처음엔 투명 */
+  transform: translateY(30px);   /* 30px 아래에 있음 */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;                    /* 선명하게 */
+  transform: translateY(0);      /* 제자리로 */
+}

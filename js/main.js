@@ -86,3 +86,24 @@ themeToggle.addEventListener('click', () => {
 });
 
 renderTheme(); // 처음 페이지가 열릴 때 한 번 그리기
+
+// ===== 스크롤 애니메이션 (Intersection Observer) =====
+
+const REVEAL_THRESHOLD = 0.2; // 기준값: 20% 보이면 나타남 (README에 명시할 값)
+const sections = document.querySelectorAll('main section');
+
+// 감시원 만들기: 지켜보던 요소가 화면에 들어오면 함수 실행
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {               // 화면에 들어왔으면
+      entry.target.classList.add('visible');  // visible 붙여서 나타나게
+      observer.unobserve(entry.target);       // 한 번 나타났으면 더 감시 안 함
+    }
+  });
+}, { threshold: REVEAL_THRESHOLD });
+
+// 각 섹션에 reveal 붙이고 감시 시작
+sections.forEach((section) => {
+  section.classList.add('reveal');
+  observer.observe(section);
+});
