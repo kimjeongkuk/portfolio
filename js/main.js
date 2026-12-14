@@ -163,3 +163,81 @@ form.addEventListener('input', (event) => {
   errors[field] = getErrors()[field];     // 이 칸만 다시 검사 (고쳐졌으면 undefined)
   renderErrors();
 });
+
+// ===== GitHub API: 저장소 목록 (상태 → 렌더링) =====
+
+const GITHUB_USER = 'kimjeongkuk';
+const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated`;
+
+const statusEl = document.querySelector('.projects__status'); // 로딩/에러/빈 메시지 자리
+const gridEl = document.querySelector('.projects__grid');     // 카드가 들어갈 자리
+
+// ① 상태
+let projectState = { status: 'loading', repos: [] };
+
+// 외부 문자열 안전 처리: 저장소 설명에 <, > 같은 기호가 있어도 HTML로 해석되지 않게
+const escapeHTML = (text) =>
+  text.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+// 저장소 1개 → 카드 HTML 1개
+// ({ name, ... }) = 구조분해 할당: 객체에서 필요한 값만 꺼내 변수로 (PDF 요구)
+const createCard = ({ name, description, html_url, language, stargazers_count }) => `
+  <article class="project-card">
+    <h3>${escapeHTML(name)}</h3>
+    <p>${escapeHTML(description || '설명이 없습니다.')}</p>
+    <div class="project-card__meta">
+      <span>${escapeHTML(language || 'N/A')}</span>
+      <span>★ ${stargazers_count}</span>
+    </div>
+    <a href="${html_url}" target="_blank" rel="noopener">GitHub에서 보기 →</a>
+  </article>
+`;
+
+// ② 렌더링: 상태를 보고 4가지 중 하나만 화면에 그림
+const renderProjects = () => {
+  const { status, repos } = projectState; // 구조분해 할당
+  gridEl.innerHTML = '';
+
+  if (status === 'loading') {
+    statusEl.innerHTML = '<p class="loading">로딩 중...</p>';
+  } else if (status === 'error') {
+    statusEl.innerHTML = `
+      <p>프로젝트를 불러올 수 없습니다.</p>
+      <button type="button" class="btn retry-btn">다시 시도</button>
+    `;
+  } else if (status === 'empty') {
+    statusEl.innerHTML = '<p>표시할 프로젝트가 없습니다.</p>';
+  } else {
+    statusEl.innerHTML = '';
+    gridEl.innerHTML = repos.map(createCard).join(''); // map: 데이터 배열 → 카드 HTML 배열 → 하나로 합침
+  }
+};
+
+// ③ 데이터 불러오기: 상태만 바꾸고 렌더링 호출
+const loadRepos = async () => {
+  projectState = { status: 'loading', repos: [] };
+  renderProjects();
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {                          // fetch는 403·404여도 에러를 안 던짐 → 직접 확인
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    projectState = { status: data.length > 0 ? 'success' : 'empty', repos: data };
+  } catch (error) {                              // 네트워크 실패, 403(한도 초과) 등 모두 여기로
+    console.error('저장소 불러오기 실패:', error);
+    projectState = { status: 'error', repos: [] };
+  }
+
+  renderProjects();
+};
+
+// [다시 시도] 버튼: 상태 영역에 클릭 이벤트를 걸고, 눌린 게 retry-btn이면 다시 불러옴
+statusEl.addEventListener('click', (event) => {
+  if (event.target.classList.contains('retry-btn')) {
+    loadRepos();
+  }
+});
+
+loadRepos();

@@ -218,3 +218,53 @@ textarea.invalid {
   font-weight: 600;
   margin-top: var(--space-sm);
 }
+
+/* ===== Projects 카드 (Grid) ===== */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 반응형 열 자동 계산 */
+  gap: var(--space-md);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;           /* 카드 안 내용은 세로로 */
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-primary-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);        /* PDF 요구: 카드 그림자 */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;  /* PDF 요구: transition */
+}
+
+.project-card:hover {               /* PDF 요구: 카드 hover */
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.project-card h3 {
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.project-card p {
+  color: var(--color-muted);
+  flex-grow: 1;                     /* 설명 길이가 달라도 링크가 카드 바닥에 맞춰지도록 */
+  margin: 0;
+}
+
+.project-card__meta {
+  display: flex;
+  gap: var(--space-md);
+  font-size: 0.9rem;
+}
+
+.project-card a {
+  font-weight: 600;
+}
+
+/* 로딩·에러·빈 메시지 */
+.projects__status {
+  color: var(--color-muted);
+}
