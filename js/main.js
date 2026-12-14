@@ -2,12 +2,12 @@ console.log('main.js 연결 완료');
 // ===== 햄버거 메뉴 토글 =====
 
 // ① DOM 선택: HTML에서 버튼과 메뉴를 찾아 변수에 담는다
-//    const = 다시 바꾸지 않을 값 (PDF: var 대신 const/let만 사용)
+//    con//    const = 다시 바꾸지 않을 값 (PDF: const/let만 사용)
 const navToggle = document.querySelector('.nav__toggle'); // ≡ 버튼
 const navMenu = document.querySelector('.nav__menu');     // 메뉴 ul
 
 // ② 이벤트 연결: 버튼이 'click'되면 괄호 안 함수를 실행
-//    (PDF: HTML에 onclick 쓰지 않고 addEventListener 사용)
+//    (PDF: HTML 속성 대신 addEventListener로 이벤트 연결)
 navToggle.addEventListener('click', () => {
   // ③ 상태 변경: active 클래스가 없으면 붙이고, 있으면 뗀다
   navMenu.classList.toggle('active');
