@@ -111,7 +111,9 @@ sections.forEach((section) => {
 // ===== Contact 폼 유효성 검사 =====
 
 const form = document.querySelector('.contact__form');
-const FIELDS = ['name', 'email', 'message']; // 검사할 입력칸 id 목록
+const successMsg = document.querySelector('.form-success'); // 성공 메시지 자리
+const FIELDS = ['name', 'email', 'message'];
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // ← 추가: 이메일 모양 검사용 검사할 입력칸 id 목록
 
 let errors = {}; // ① 상태: { name: '에러문구', ... } 형태. 비어 있으면 문제 없음
 
@@ -120,8 +122,10 @@ const getErrors = () => {
   const result = {};
   FIELDS.forEach((field) => {
     const value = document.getElementById(field).value.trim(); // id="name" 등으로 직접 찾기; // trim: 앞뒤 공백 제거 (공백만 입력한 경우도 빈 칸으로)
-    if (value === '') {
+        if (value === '') {
       result[field] = '필수 입력 항목입니다.';
+    } else if (field === 'email' && !EMAIL_PATTERN.test(value)) {
+      result[field] = '올바른 이메일 형식이 아닙니다. (예: name@example.com)';
     }
   });
   return result;
@@ -141,5 +145,21 @@ const renderErrors = () => {
 form.addEventListener('submit', (event) => {
   event.preventDefault(); // 페이지 새로고침(기본 전송) 막기 (PDF 요구)
   errors = getErrors();
+  renderErrors();
+
+  const isValid = Object.keys(errors).length === 0;            // ★ 에러 개수가 0이면 통과
+  successMsg.textContent = isValid ? '문의가 전송되었습니다. 감사합니다!' : ''; // ★
+  if (isValid) {
+    form.reset();                                              // ★ 입력칸 비우기
+  }
+});
+
+// 입력할 때마다: 에러가 떠 있던 칸이면 다시 검사해서 바로 갱신
+form.addEventListener('input', (event) => {
+  const field = event.target.id;          // 지금 입력 중인 칸의 id (name/email/message)
+  successMsg.textContent = '';            // 다시 입력하기 시작하면 성공 메시지는 지움
+  if (!errors[field]) return;             // 에러가 없던 칸은 제출 전까지 조용히 둠
+
+  errors[field] = getErrors()[field];     // 이 칸만 다시 검사 (고쳐졌으면 undefined)
   renderErrors();
 });

@@ -212,3 +212,9 @@ input.invalid,
 textarea.invalid {
   border-color: var(--color-error);  /* 문제 있는 칸은 테두리도 빨갛게 */
 }
+
+.form-success {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-top: var(--space-sm);
+}
