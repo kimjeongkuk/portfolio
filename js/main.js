@@ -107,3 +107,39 @@ sections.forEach((section) => {
   section.classList.add('reveal');
   observer.observe(section);
 });
+
+// ===== Contact 폼 유효성 검사 =====
+
+const form = document.querySelector('.contact__form');
+const FIELDS = ['name', 'email', 'message']; // 검사할 입력칸 id 목록
+
+let errors = {}; // ① 상태: { name: '에러문구', ... } 형태. 비어 있으면 문제 없음
+
+// 검사 함수: 지금 입력값을 보고 에러 목록을 만들어 돌려줌
+const getErrors = () => {
+  const result = {};
+  FIELDS.forEach((field) => {
+    const value = document.getElementById(field).value.trim(); // id="name" 등으로 직접 찾기; // trim: 앞뒤 공백 제거 (공백만 입력한 경우도 빈 칸으로)
+    if (value === '') {
+      result[field] = '필수 입력 항목입니다.';
+    }
+  });
+  return result;
+};
+
+// ② 렌더링 함수: errors 상태를 보고 화면에 에러 표시/숨김
+const renderErrors = () => {
+  FIELDS.forEach((field) => {
+    const input = document.getElementById(field);
+    const errorEl = input.nextElementSibling;           // 입력칸 바로 다음의 <p class="error-msg">
+    errorEl.textContent = errors[field] || '';          // 에러 있으면 문구, 없으면 빈칸
+    input.classList.toggle('invalid', Boolean(errors[field])); // 에러 있으면 빨간 테두리
+  });
+};
+
+// ③ 이벤트: 전송하면 → 기본 동작 막고 → 상태 갱신 → 렌더링
+form.addEventListener('submit', (event) => {
+  event.preventDefault(); // 페이지 새로고침(기본 전송) 막기 (PDF 요구)
+  errors = getErrors();
+  renderErrors();
+});

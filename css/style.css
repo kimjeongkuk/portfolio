@@ -15,7 +15,7 @@
   --space-lg: 2rem;
   --space-xl: 4rem;
   --radius: 8px;
-}
+ --color-error: #d32f2f;   /* 에러 빨강 */ }
 
 /* ===== 다크 테마: 같은 변수 이름, 값만 다르게 ===== */
 [data-theme="dark"] {
@@ -26,7 +26,7 @@
   --color-primary: #2dd4bf;
   --color-primary-soft: #1f3a38;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
+--color-error: #ff6b6b;   /* 다크 배경에서 잘 보이는 빨강 */ }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -198,4 +198,17 @@ section { scroll-margin-top: 80px; }
 .reveal.visible {
   opacity: 1;                    /* 선명하게 */
   transform: translateY(0);      /* 제자리로 */
+}
+
+/* ===== 폼 에러 표시 ===== */
+.error-msg {
+  color: var(--color-error);
+  font-size: 0.85rem;
+  min-height: 1.2em;        /* 에러가 없어도 자리를 잡아 둬서 화면이 덜컹거리지 않게 */
+  margin-top: 0.25rem;
+}
+
+input.invalid,
+textarea.invalid {
+  border-color: var(--color-error);  /* 문제 있는 칸은 테두리도 빨갛게 */
 }
