@@ -70,6 +70,7 @@ let theme = localStorage.getItem('theme') || 'light'; // 저장된 값이 있으
 // ② 렌더링 함수: 상태(theme)를 보고 화면을 맞춤
 const renderTheme = () => {
   root.setAttribute('data-theme', theme);               // <html data-theme="dark"> 또는 "light"
+  root.classList.toggle('dark', theme === 'dark');        // ★ 추가: class 토글 (상태를 class로도 표시)
   themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙'; // 버튼 아이콘도 상태에 맞게
 };
 
@@ -246,3 +247,9 @@ statusEl.addEventListener('click', (event) => {
 });
 
 loadRepos();
+
+/* 다크 모드일 때 토글 버튼 강조 (html.dark 클래스 활용) */
+.dark .theme-toggle {
+  background: var(--color-primary-soft);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
