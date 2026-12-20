@@ -13,23 +13,18 @@ navToggle.addEventListener('click', () => {
   navMenu.classList.toggle('active');
 });
 
-// ===== 부드러운 스크롤 + 메뉴 자동 닫기 =====
 
-// querySelectorAll: 조건에 맞는 요소를 "전부" 찾음 (메뉴 링크 4개)
-const navLinks = document.querySelectorAll('.nav__menu a');
+// ===== 부드러운 스크롤 + 메뉴 자동 닫기 (이벤트 위임) =====
+// 링크 4개에 각각 거는 대신, 부모 ul(navMenu)에 리스너 1개만 등록
+// → 메뉴 항목이 늘어나도 코드 수정 불필요, 리스너 중복 등록 위험 없음
+navMenu.addEventListener('click', (event) => {
+  const link = event.target.closest('a'); // 클릭한 곳에서 가장 가까운 <a> 찾기
+  if (!link) return;                      // 링크가 아닌 빈 공간 클릭은 무시
 
-// forEach: 찾은 링크 4개에 하나씩 같은 이벤트를 붙임
-navLinks.forEach((link) => {
-  link.addEventListener('click', (event) => {
-    event.preventDefault(); // 기본 동작(순간이동) 막기 (PDF 요구: preventDefault)
-
-    const targetId = link.getAttribute('href');         // 예: "#about"
-    const target = document.querySelector(targetId);    // id="about"인 섹션 찾기
-
-    target.scrollIntoView({ behavior: 'smooth' });      // 부드럽게 이동
-
-    navMenu.classList.remove('active');                 // 모바일 메뉴 닫기
-  });
+  event.preventDefault();                 // 기본 동작(순간이동) 막기
+  const target = document.querySelector(link.getAttribute('href')); // 예: #about 섹션
+  target.scrollIntoView({ behavior: 'smooth' });
+  navMenu.classList.remove('active');     // 모바일 메뉴 닫기
 });
 
 // ===== 스크롤 60px 이상이면 메뉴 배경색 변경 =====
@@ -169,6 +164,10 @@ form.addEventListener('input', (event) => {
 const GITHUB_USER = 'kimjeongkuk';
 const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated`;
 
+// 포트폴리오에 보여 주지 않을 저장소 이름
+const HIDDEN_REPOS = ['test'];
+
+
 const statusEl = document.querySelector('.projects__status'); // 로딩/에러/빈 메시지 자리
 const gridEl = document.querySelector('.projects__grid');     // 카드가 들어갈 자리
 
@@ -223,8 +222,14 @@ const loadRepos = async () => {
     if (!response.ok) {                          // fetch는 403·404여도 에러를 안 던짐 → 직접 확인
       throw new Error(`HTTP ${response.status}`);
     }
-    const data = await response.json();
-    projectState = { status: data.length > 0 ? 'success' : 'empty', repos: data };
+    
+        const data = await response.json();
+    const myRepos = data.filter((repo) =>
+      !repo.fork && !HIDDEN_REPOS.includes(repo.name)
+    );
+    projectState = { status: myRepos.length > 0 ? 'success' : 'empty', repos: myRepos };
+    
+
   } catch (error) {                              // 네트워크 실패, 403(한도 초과) 등 모두 여기로
     console.error('저장소 불러오기 실패:', error);
     projectState = { status: 'error', repos: [] };
