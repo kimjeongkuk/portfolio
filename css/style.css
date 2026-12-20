@@ -268,3 +268,14 @@ textarea.invalid {
 .projects__status {
   color: var(--color-muted);
 }
+
+/* [데스크톱: 1024px~] 넓은 화면에서 더 크게, 더 넓게 */
+@media (min-width: 1024px) {
+  .hero h1 {
+    font-size: 3rem;                         /* Hero 제목 확대 */
+  }
+
+  .projects__grid {
+    grid-template-columns: repeat(3, 1fr);   /* 카드 3열 고정 */
+  }
+}

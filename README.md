@@ -108,10 +108,27 @@ Flexbox는 **한 방향(가로 또는 세로)으로 줄 세우기**, Grid는 **�
 | 네비게이션 Flexbox (로고 왼쪽, 메뉴 오른쪽) | ✅ | `nav { display: flex; justify-content: space-between; }` | - |
 | Projects 카드 Grid (`auto-fit`, `minmax`) | ✅ | `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))` | T22 |
 | 모바일 퍼스트 | ✅ | 기본 스타일 = 모바일, `min-width` 미디어 쿼리로 확장 | T04 |
-| 브레이크포인트 768px / 1024px | ✅ (768px) | 768px에서 메뉴·햄버거 전환. 1024px 이상은 Grid `auto-fit`과 `section { max-width }`로 자동 확장되어 별도 규칙 없이 대응 | T05, T22 |
+| 브레이크포인트 768px / 1024px | ✅ | 768px: 메뉴·햄버거 전환 / 1024px: Hero 제목 확대, 카드 3열 | T05, T22 |
 | 모바일에서 네비 숨김 + 햄버거 표시 | ✅ | `.nav__menu { display: none }`, 768px 이상 `.nav__toggle { display: none }` | T04 |
 | 버튼·카드 hover + transition | ✅ | `.btn:hover`, `.project-card:hover` + `transition` | T22 |
 | 카드 box-shadow | ✅ | `.project-card { box-shadow: var(--shadow) }` | - |
+
+#### 왜 모바일 퍼스트로 작성했나
+
+| 이유 | 설명 |
+|---|---|
+| **성능** | 휴대폰은 기본 CSS만 적용하고, 큰 화면용 규칙(`@media (min-width: ...)`)은 조건이 맞을 때만 더해집니다. 저사양 기기와 느린 네트워크에서 덮어쓰기(override) 계산이 적습니다. |
+| **진입점 단순화** | 가장 단순한 1열 레이아웃에서 시작해 화면이 넓어질 때 규칙을 **추가**만 합니다. 데스크톱부터 만들면 작은 화면에서 숨기고 되돌리는 코드가 많아집니다. |
+| **핵심 내용 우선** | 좁은 화면에 꼭 필요한 것부터 배치하므로 콘텐츠의 우선순위가 분명해집니다. |
+| **유지보수** | `min-width`만 사용해 브레이크포인트 순서(768px → 1024px)대로 위에서 아래로 쌓이므로 읽고 고치기 쉽습니다. |
+
+#### 브레이크포인트별 화면
+
+| 화면 폭 | 적용 규칙 | 화면 변화 |
+|---|---|---|
+| 기본 (~767px, 모바일) | 기본 스타일 | 메뉴 숨김 + 햄버거 표시, 카드는 Grid `auto-fit`으로 1~2열 |
+| 768px~ (태블릿) | `@media (min-width: 768px)` | 메뉴 가로 표시, 햄버거 숨김 |
+| 1024px~ (데스크톱) | `@media (min-width: 1024px)` | Hero 제목 확대, 카드 3열 |
 
 ### 4-4. JavaScript 기초 (DOM & 이벤트)
 
