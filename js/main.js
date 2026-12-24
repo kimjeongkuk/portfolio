@@ -249,7 +249,3 @@ statusEl.addEventListener('click', (event) => {
 loadRepos();
 
 /* 다크 모드일 때 토글 버튼 강조 (html.dark 클래스 활용) */
-.dark .theme-toggle {
-  background: var(--color-primary-soft);
-  box-shadow: 0 0 0 2px var(--color-primary);
-}

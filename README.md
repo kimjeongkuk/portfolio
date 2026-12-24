@@ -151,7 +151,7 @@ Flexbox는 **한 방향(가로 또는 세로)으로 줄 세우기**, Grid는 **�
 | b. 부드러운 스크롤 | ✅ | `scrollIntoView({ behavior: 'smooth' })` + `scroll-margin-top` | T07 |
 | c. 스크롤 탑 버튼 | ✅ | **300px** 이상 표시, 클릭 시 맨 위로 (`TOP_BTN_POINT`) | T10 |
 | d. 네비게이션 스타일 변경 | ✅ | **60px** 이상 배경색 변경 (`NAV_SCROLL_POINT`) | T09 |
-| e. 다크 모드 (localStorage 유지) | ✅ | `data-theme` 전환 + `localStorage.setItem('theme')` | T11, T12 |
+| e. 다크 모드 (localStorage 유지) | ✅ | ① `localStorage.setItem('theme')` 저장 ② `data-theme` 속성으로 CSS 변수 전환 ③ `classList.toggle('dark')`로 class 토글 (토글 버튼 강조) | T11, T12 |
 | f. 스크롤 애니메이션 (Intersection Observer) | ✅ | **threshold 0.2** (`REVEAL_THRESHOLD`) | T13 |
 
 > **기준값 명시**: 네비 배경 변경 60px / 스크롤 탑 버튼 300px / Intersection Observer threshold 0.2 (모두 미션 권장값 그대로 사용)
