@@ -285,7 +285,12 @@ Select-String -Path index.html, js/main.js -Pattern '\bvar ', 'onclick', 'style=
 
 | 데스크톱 | 모바일 | 다크 모드 |
 |---|---|---|
-| ![데스크톱 화면](screenshots/desktop.png) | ![모바일 화면](screenshots/mobile.png) | ![다크 모드 화면](screenshots/dark.png) |
+| ![데스크톱 화면](screenshots/desktop.png) | ![모바일 화면](screenshots/mobile.png) | ![다크 모드 화면]
+
+### 자기소개 (About)
+
+![About 섹션 자기소개](screenshots/about.png)
+(screenshots/dark.png) |
 
 ### 상태별 UI
 
